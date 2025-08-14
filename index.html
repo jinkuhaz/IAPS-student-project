@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAPS Academy, Biswanath</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="iaps.png" alt="IAPS Academy Logo" class="logo">
+        <h1>IAPS Academy, Biswanath</h1>
+    </header>
+
+    <!-- Image Slider -->
+    <section class="slider">
+        <div class="slides">
+            <img src="photo 1.jpg" alt="Students at IAPS">
+            <img src="photo 2.jpg" alt="Classroom">
+            <img src="photo 3.jpg" alt="Lab Session">
+            <img src="photo 4.jpg" alt="Lab Session">
+            <img src="photo 5.jpg" alt="Lab Session">
+        </div>
+    </section>
+
+    <!-- Courses Table -->
+    <section>
+        <h2>Courses & Fee Structure</h2>
+        <table>
+            <tr>
+                <th>Course</th>
+                <th>Fees (₹)</th>
+            </tr>
+            <tr><td>PGDCA</td><td>20,000</td></tr>
+            <tr><td>ADCA</td><td>18,000</td></tr>
+            <tr><td>DCA</td><td>15,000</td></tr>
+            <tr><td>Video & Photo Editing (Canva)</td><td>12,000</td></tr>
+            <tr><td>Web Development</td><td>20,000</td></tr>
+            <tr><td>App Development</td><td>19,000</td></tr>
+            <tr><td>Software Development</td><td>20,000</td></tr>
+            <tr><td>AI & Data Science</td><td>20,000</td></tr>
+        </table>
+    </section>
+
+    <!-- AI Suggestion -->
+    <section id="ai-suggestion">
+        <h2>AI Course Suggestion</h2>
+        <p>Enter your education & occupation, and we’ll suggest a course for you!</p>
+        <input type="text" id="education" placeholder="Education (e.g., Graduate)">
+        <input type="text" id="occupation" placeholder="Occupation (e.g., Student)">
+        <button onclick="suggestCourse()">Get Suggestion</button>
+        <p id="suggestion-result"></p>
+    </section>
+
+    <!-- Admission Form -->
+    <section>
+        <h2>Online Admission Form</h2>
+        <form id="admissionForm">
+            <h3>Personal Details</h3>
+            <input type="text" name="firstName" placeholder="First Name" required>
+            <input type="text" name="lastName" placeholder="Last Name" required>
+            <input type="text" name="fatherName" placeholder="Father's Name" required>
+            <textarea name="address" placeholder="Permanent Address" required></textarea>
+            <input type="text" name="district" placeholder="District" required>
+            <input type="text" name="state" placeholder="State" required>
+            <input type="number" name="phone" placeholder="Phone Number" required>
+            <select name="course" required>
+                <option value="">-- Select Course --</option>
+                <option>PGDCA</option>
+                <option>ADCA</option>
+                <option>DCA</option>
+                <option>Video & Photo Editing (Canva)</option>
+                <option>Web Development</option>
+                <option>App Development</option>
+                <option>Software Development</option>
+                <option>AI & Data Science</option>
+            </select>
+            <input type="text" name="occupation" placeholder="Occupation" required>
+            <input type="text" name="trainingCenter" placeholder="Training Center Name" required>
+            <select name="gender" required>
+                <option value="">-- Gender --</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+            <input type="email" name="email" placeholder="Email" required>
+            <select name="caste" required>
+                <option value="">-- Caste --</option>
+                <option>General</option>
+                <option>OBC</option>
+                <option>SC</option>
+                <option>ST</option>
+                <option>Other</option>
+            </select>
+            <input type="text" name="stateOfBirth" placeholder="State of Birth" required>
+            <select name="religion" required>
+                <option value="">-- Religion --</option>
+                <option>Hindu</option>
+                <option>Muslim</option>
+                <option>Christian</option>
+                <option>Sikh</option>
+                <option>Buddhist</option>
+                <option>Jain</option>
+                <option>Other</option>
+            </select>
+
+            <h3>Academic Details</h3>
+            <select name="educationQualification" required>
+                <option value="">-- Education Qualification --</option>
+                <option>10th Pass</option>
+                <option>12th Pass</option>
+                <option>Graduate</option>
+                <option>Postgraduate</option>
+                <option>Diploma</option>
+            </select>
+            <select name="experience" required>
+                <option value="">-- Working Experience --</option>
+                <option>None</option>
+                <option>1–2 Years</option>
+                <option>3–5 Years</option>
+                <option>5+ Years</option>
+            </select>
+            <select name="previousCourse" required>
+                <option value="">-- Previous Skill Course --</option>
+                <option>None</option>
+                <option>Basic Computer Course</option>
+                <option>DCA</option>
+                <option>ADCA</option>
+                <option>Web Development</option>
+                <option>Other</option>
+            </select>
+
+            <h3>Other Details</h3>
+            <input type="number" name="aadhaar" placeholder="Aadhaar Card Number" required>
+            <input type="text" name="pan" placeholder="PAN Card Number" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Display Submitted Data -->
+        <div id="submittedData"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Contact: +91 9876543210 | Email: info@iapsacademy.com</p>
+        <p>Address: IAPS Academy, Biswanath, Assam, India</p>
+    </footer>
+
+    <script src="script.js">
+          document.getElementById("admissionForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form from refreshing the page
+
+    const inputs = this.querySelectorAll("input, select, textarea");
+    let result = "Form Submitted Successfully!\n\n";
+
+    inputs.forEach(input => {
+      const label = input.placeholder || input.name || input.id || "Field";
+      const value = input.value.trim();
+      if (value) {
+        result += `${label}: ${value}\n`; 
+      }
+    });
+
+    alert(result); // Show data in alert
+    this.reset();  // Optional: Reset form after submission
+  });
+    </script>
+</body>
+</html>
